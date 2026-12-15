@@ -957,33 +957,89 @@
             }).join('');
         }
 
+       let selectedEditionIndex = 0;
+
         function openGameModal(gameId) {
             const game = STORE_CONFIG.GAMES.find(g => g.id === gameId);
             if (!game) return;
 
+            selectedEditionIndex = 0;
             const displayTitle = game.year ? `${game.title} (${game.year})` : game.title;
             const yearLabel = game.year ? `إصدار ${game.year} • ${game.platform}` : `منصة ${game.platform}`;
 
             document.getElementById('modal-badge').textContent = game.badgeText;
             document.getElementById('modal-year').textContent = yearLabel;
             document.getElementById('modal-title').textContent = displayTitle;
-            document.getElementById('modal-summary').textContent = game.shortSummary;
             document.getElementById('modal-price').textContent = game.price;
-            document.getElementById('modal-size').textContent = game.fileSize;
             document.getElementById('modal-version').textContent = game.version;
 
             document.getElementById('modal-features').innerHTML = game.features
                 .map(f => `<li><span class="text-amber-400 font-bold ml-1.5">✓</span>${f}</li>`)
                 .join('');
 
-            document.getElementById('modal-steps').innerHTML = game.installSteps
+            const editionsBox = document.getElementById('modal-editions-box');
+            if (game.editions && game.editions.length > 0) {
+                editionsBox.classList.remove('hidden');
+                renderModalEditions(game);
+                applyEditionData(game, game.editions[0]);
+            } else {
+                editionsBox.classList.add('hidden');
+                editionsBox.innerHTML = '';
+                applyEditionData(game, {
+                    summary: game.shortSummary,
+                    fileSize: game.fileSize,
+                    installSteps: game.installSteps,
+                    paymentUrl: game.paymentUrl
+                });
+            }
+
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderModalEditions(game) {
+            const editionsBox = document.getElementById('modal-editions-box');
+            editionsBox.innerHTML = `
+                <div class="p-3.5 rounded-2xl bg-obsidian border border-amber-500/40 space-y-2.5">
+                    <span class="block text-xs font-black text-amber-400">اختر نسخة اللعبة المثبّتة لديك:</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${game.editions.map((ed, idx) => `
+                            <button type="button" onclick="selectModalEdition('${game.id}', ${idx})"
+                                class="px-3 py-2.5 rounded-xl text-xs font-extrabold text-right transition-all cursor-pointer border ${
+                                    idx === selectedEditionIndex
+                                    ? 'bg-amber-500 text-black border-amber-400 shadow-md shadow-amber-500/20'
+                                    : 'bg-carbon hover:bg-zinc-800 text-zinc-200 border-zinc-700'
+                                }">
+                                <span class="block">${ed.label}</span>
+                                <span dir="ltr" class="block text-[10px] font-english opacity-80 mt-0.5">${ed.subLabel}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectModalEdition(gameId, index) {
+            const game = STORE_CONFIG.GAMES.find(g => g.id === gameId);
+            if (!game || !game.editions || !game.editions[index]) return;
+            selectedEditionIndex = index;
+            renderModalEditions(game);
+            applyEditionData(game, game.editions[index]);
+        }
+
+        function applyEditionData(game, data) {
+            document.getElementById('modal-summary').textContent = data.summary || game.shortSummary;
+            document.getElementById('modal-size').textContent = data.fileSize || game.fileSize;
+            document.getElementById('modal-steps').innerHTML = (data.installSteps || game.installSteps)
                 .map(step => `<li>${step}</li>`)
                 .join('');
 
             const actionBtn = document.getElementById('modal-action-btn');
             const notice = document.getElementById('modal-setup-notice');
+            const url = data.paymentUrl;
 
-            if (!game.paymentUrl || game.paymentUrl === "#") {
+            if (!url || url === "#") {
                 notice.classList.remove('hidden');
                 actionBtn.href = "#";
                 actionBtn.removeAttribute('target');
@@ -993,18 +1049,13 @@
                 };
             } else {
                 notice.classList.add('hidden');
-                actionBtn.href = game.paymentUrl;
+                actionBtn.href = url;
                 actionBtn.target = "_blank";
                 actionBtn.onclick = null;
             }
 
             actionBtn.innerHTML = `<span>المتابعة للشراء والتحميل (<span dir="ltr" class="inline-block font-english">${game.price}</span>)</span>`;
-
-            const modal = document.getElementById('game-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
         }
-
         function closeGameModal() {
             const modal = document.getElementById('game-modal');
             modal.classList.add('hidden');
