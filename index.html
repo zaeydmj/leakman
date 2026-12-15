@@ -141,10 +141,8 @@
                     fileSize: "10.7 MB",
                     version: "v1.0",
                     badgeText: "جديد وحصري 🔥",
-                    // اختياري: إذا أردت وضع رابط صورة غلاف خارجية ضعها هنا، وإلا سيظهر التصميم الاحترافي المدمج
-                   coverImage: "cover.jpg",
-                    // ضع هنا رابط صفحة الدفع الخاصة بالتعريب على Ko-fi أو Gumroad أو itch.io
-                   paymentUrl: "https://ko-fi.com/s/00a85586f0",
+                    coverImage: "cover.jpg",
+                    paymentUrl: "https://ko-fi.com/s/00a85586f0",
                     shortSummary: "التعريب العربي الكامل والاحترافي للأسطورة موست وانتد 2005؛ يشمل القوائم، القصة، رسائل القائمة السوداء (Blacklist)، وتعديلات السيارات بخط عربي أصيل وواضح.",
                     features: [
                         "تعريب القوائم الرئيسية والإعدادات بالكامل",
@@ -174,7 +172,7 @@
                     version: "v1.0",
                     badgeText: "جديد 🔥",
                     coverImage: "",
-                    paymentUrl: "https://ko-fi.com/your-link",
+                    paymentUrl: "https://ko-fi.com/s/your-link",
                     shortSummary: "وصف مختصر للتعريب ومميزاته.",
                     features: [
                         "تعريب القوائم والحوارات",
@@ -258,7 +256,7 @@
             <div class="nfs-card-glow rounded-3xl p-5 sm:p-8 lg:p-9 shadow-2xl">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
                     
-                    <!-- غلاف اللعبة المصمم بـ HTML/CSS Flexbox النقي (بدون أي قص للنصوص) -->
+                    <!-- غلاف اللعبة -->
                     <div class="lg:col-span-5" id="hero-cover-container">
                         <!-- يتم تعبئته تلقائياً من STORE_CONFIG لضمان التناسق التام -->
                     </div>
@@ -270,7 +268,7 @@
                                 متوفر الآن للتحميل
                             </span>
                             <span class="px-3 py-1 rounded-lg bg-zinc-800/90 text-zinc-300 text-xs font-bold">
-                                الحجم: <span dir="ltr" class="inline-block font-english">14.5 MB</span>
+                                الحجم: <span dir="ltr" class="inline-block font-english">10.7 MB</span>
                             </span>
                             <span class="px-3 py-1 rounded-lg bg-zinc-800/90 text-zinc-300 text-xs font-bold">
                                 الإصدار: <span dir="ltr" class="inline-block font-english">v1.0</span>
@@ -529,7 +527,7 @@
                 </div>
                 <div class="border-x border-zinc-800">
                     <span class="text-[11px] text-zinc-500 block">الحجم</span>
-                    <span id="modal-size" dir="ltr" class="text-sm font-bold text-white font-english">14.5 MB</span>
+                    <span id="modal-size" dir="ltr" class="text-sm font-bold text-white font-english">10.7 MB</span>
                 </div>
                 <div>
                     <span class="text-[11px] text-zinc-500 block">الإصدار</span>
@@ -555,7 +553,7 @@
             </div>
 
             <!-- زر الشراء المباشر -->
-            <a id="modal-action-btn" href="#" target="_blank" rel="noopener noreferrer"
+            <a id="modal-action-btn" href="https://ko-fi.com/s/00a85586f0" target="_blank" rel="noopener noreferrer"
                class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
                 <span>المتابعة للشراء والتحميل ($2)</span>
             </a>
@@ -574,21 +572,17 @@
         });
 
         /**
-         * بناء غلاف اللعبة باستخدام HTML/CSS Flexbox النقي (يمنع تماماً أي قص للنصوص مهما كان حجم الشاشة)
+         * بناء غلاف اللعبة
          * @param {Object} game - بيانات اللعبة من STORE_CONFIG
          * @param {String} mode - 'hero' | 'compact' | 'medium' | 'large'
          */
         function buildResponsiveCoverHtml(game, mode = 'hero') {
-            // إذا وفّر المستخدم رابط صورة خارجية coverImage يتم عرضها مع شارات نظيفة
             if (game.coverImage && game.coverImage.trim() !== "") {
                 return `
                     <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 aspect-video shadow-xl">
                         <img src="${game.coverImage}" alt="${game.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
-                        <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
-                            <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black text-[11px] font-english shadow">
-                                ${game.subtitle} • ${game.year}
-                            </span>
-                            <span class="px-3 py-1 rounded-lg bg-black/85 border border-amber-500/40 text-amber-400 font-black text-xs shadow">
+                        <div class="absolute top-3 right-3">
+                            <span class="px-3 py-1 rounded-lg bg-black/85 backdrop-blur-sm border border-amber-500/40 text-amber-400 font-black text-xs shadow">
                                 <span dir="ltr" class="inline-block font-english">${game.price}</span> فقط
                             </span>
                         </div>
@@ -604,10 +598,8 @@
 
             return `
                 <div class="relative rounded-2xl overflow-hidden border border-zinc-800/90 racing-cover-bg ${paddingClass} flex flex-col justify-between shadow-xl select-none ${isCompact ? 'min-h-[210px]' : 'min-h-[250px] sm:min-h-[270px]'}">
-                    <!-- خلفية خطوط سباقات مائلة لا تعيق التفاعل -->
                     <div class="absolute inset-0 racing-stripes pointer-events-none"></div>
 
-                    <!-- الصف العلوي: شارة الإصدار على جهة وشارة السعر على الجهة الأخرى (بدون أي تداخل) -->
                     <div class="relative z-10 flex items-center justify-between gap-2">
                         <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black text-[10px] sm:text-xs font-english tracking-wider uppercase shadow">
                             ${game.subtitle} • ${game.year}
@@ -617,7 +609,6 @@
                         </span>
                     </div>
 
-                    <!-- الوسط: عنوان اللعبة معزول بـ dir="ltr" ليظهر كاملاً بوضوح تام -->
                     <div dir="ltr" class="relative z-10 text-center my-4 px-1">
                         <span class="block text-[10px] sm:text-xs font-extrabold tracking-[0.2em] text-amber-400/90 uppercase font-english mb-1">
                             ARABIC LOCALIZATION
@@ -633,7 +624,6 @@
                         </span>
                     </div>
 
-                    <!-- الشريط السفلي: اسم المتجر ورقم الإصدار -->
                     <div class="relative z-10 bg-black/75 backdrop-blur-sm border border-zinc-800 rounded-xl px-3 py-2 text-center">
                         <span class="text-[11px] sm:text-xs font-extrabold text-amber-400">
                             ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span> — الإصدار <span dir="ltr" class="inline-block font-english">${game.version} (${game.fileSize})</span>
@@ -643,14 +633,12 @@
             `;
         }
 
-        // رسم الغلاف في القسم الرئيسي الأول
         function renderHeroCover() {
             const heroGame = STORE_CONFIG.GAMES[0];
             if (!heroGame) return;
             document.getElementById('hero-cover-container').innerHTML = buildResponsiveCoverHtml(heroGame, 'hero');
         }
 
-        // تبديل حجم عرض البطاقات (صغير / متوسط / كبير) بأبعاد متناسقة تمنع الانضغاط
         function setCardSize(size) {
             currentCardSize = size;
             const grid = document.getElementById('catalog-grid');
@@ -665,20 +653,16 @@
             });
 
             if (size === 'small') {
-                // صغير: بطاقات بعرض مريح لا يقل عن 280px حتى لا ينقص النص أبداً
                 grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-300";
             } else if (size === 'medium') {
-                // متوسط: عمودان متوازنان
                 grid.className = "grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300";
             } else {
-                // كبير: بطاقة أفقية عريضة كاملة التفاصيل
                 grid.className = "grid grid-cols-1 gap-7 transition-all duration-300";
             }
 
             renderCatalog();
         }
 
-        // رسم بطاقات الألعاب في قسم "جميع التعريبات"
         function renderCatalog() {
             const grid = document.getElementById('catalog-grid');
             const query = document.getElementById('search-input').value.trim().toLowerCase();
@@ -701,7 +685,6 @@
             }
 
             grid.innerHTML = filtered.map(game => {
-                // 1. العرض الصغير (Compact)
                 if (currentCardSize === 'small') {
                     return `
                         <div class="bg-carbon hover:bg-surface border border-amber-500/40 rounded-3xl p-4 flex flex-col justify-between gap-4 transition-all shadow-lg">
@@ -729,7 +712,6 @@
                     `;
                 }
 
-                // 2. العرض المتوسط (Medium)
                 if (currentCardSize === 'medium') {
                     return `
                         <div class="bg-carbon hover:bg-surface border border-amber-500/40 rounded-3xl p-5 flex flex-col justify-between gap-5 transition-all shadow-xl">
@@ -760,7 +742,6 @@
                     `;
                 }
 
-                // 3. العرض الكبير (Large - بطاقة أفقية عريضة)
                 return `
                     <div class="bg-carbon hover:bg-surface border border-amber-500/50 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-2xl">
                         <div class="lg:col-span-5">
@@ -795,7 +776,6 @@
             }).join('');
         }
 
-        // فتح نافذة التفاصيل والشراء
         function openGameModal(gameId) {
             const game = STORE_CONFIG.GAMES.find(g => g.id === gameId);
             if (!game) return;
@@ -851,7 +831,6 @@
             if (e.target.id === 'game-modal') closeGameModal();
         });
 
-        // إرسال اقتراحات اللاعبين
         async function submitPlayerFeedback(e) {
             e.preventDefault();
             const name = document.getElementById('fb-name').value.trim();
