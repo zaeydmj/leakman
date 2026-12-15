@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- وسوم السيو (SEO) والظهور في محركات البحث جوجل -->
+    <title>ليكمان | Leakman - تعريبات ألعاب احترافية | Zayed T. Majali</title>
+    <meta name="description" content="المنصة الرسمية للمُعرّب زايد طارق مجالي (ليكمان | Leakman) لتعريب الألعاب باحترافية عالية. احصل الآن على تعريب Need for Speed: Most Wanted (2005) الكامل للكمبيوتر.">
+    <meta name="keywords" content="ليكمان, Leakman, تعريب ألعاب, تعريب Need for Speed Most Wanted 2005, تعريبات زايد مجالي, Zayed T. Majali, باتش تعريب العاب">
+    <meta name="author" content="Zayed T. Majali">
+    <meta name="robots" content="index, follow">
+
+    <!-- وسوم OpenGraph للمشاركة على وسائل التواصل الاجتماعي -->
+    <meta property="og:title" content="ليكمان | Leakman - تعريب Need for Speed: Most Wanted (2005)">
+    <meta property="og:description" content="تعريب عربي كامل واحترافي للأسطورة Need for Speed: Most Wanted (2005) بخطوط عربية مخصصة وبدون أخطاء.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+
+    <!-- البيانات المنظمة لجوجل (Schema.org JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "ليكمان | Leakman - تعريبات ألعاب احترافية",
+      "founder": {
+        "@type": "Person",
+        "name": "Zayed T. Majali"
+      },
+      "description": "متجر متخصص في تعريب ألعاب الفيديو للغة العربية باحترافية عالية.",
+      "priceRange": "$2"
+    }
+    </script>
+
+    <!-- خطوط جوجل (Cairo + Tajawal للعربية و Rajdhani + Inter للإنجليزية) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800;900&family=Rajdhani:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                        racing: ['Rajdhani', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#08090d',
+                        carbon: '#11131a',
+                        surface: '#171a24',
+                        amberGold: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #08090d;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* إضاءة خلفية سينمائية */
+        .spotlight-bg {
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 45%);
+        }
+
+        /* غلاف السباقات الكربوني المخصص (بدون أي نصوص SVG مقصوصة) */
+        .racing-cover-bg {
+            background: 
+                radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.22) 0%, transparent 50%),
+                linear-gradient(135deg, #1b1307 0%, #101218 55%, #090a0f 100%);
+        }
+
+        .racing-stripes {
+            background-image: repeating-linear-gradient(
+                -25deg,
+                rgba(245, 158, 11, 0.07) 0px,
+                rgba(245, 158, 11, 0.07) 14px,
+                transparent 14px,
+                transparent 36px
+            );
+        }
+
+        /* إطار متوهج للبطاقة الرئيسية */
+        .nfs-card-glow {
+            background: linear-gradient(#11131a, #11131a) padding-box,
+                        linear-gradient(135deg, #f59e0b, #ea580c, #06b6d4) border-box;
+            border: 2px solid transparent;
+        }
+
+        /* شريط تمرير مخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #08090d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b38;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+    <!-- ========================================================================= -->
+    <!--  إعدادات المتجر المركزية (عدّل الروابط أو أضف ألعاباً جديدة من هنا مستقبلاً) -->
+    <!-- ========================================================================= -->
+    <script>
+        const STORE_CONFIG = {
+            brandTitle: "ليكمان | Leakman",
+            creatorName: "Zayed T. Majali",
+
+            // رابط استقبال اقتراحات اللاعبين المجاني عبر Formspree.io (اتركه فارغاً للتجربة المحلية أو ضع رابطك)
+            formspreeEndpoint: "",
+
+            // قائمة الألعاب المُعرّبة (تحتوي حالياً على Need for Speed: Most Wanted 2005 فقط)
+            GAMES: [
+                {
+                    id: "nfs-mw-2005",
+                    title: "Need for Speed: Most Wanted",
+                    subtitle: "BLACK EDITION",
+                    year: "2005",
+                    platform: "PC",
+                    category: "سباقات / عالم مفتوح",
+                    price: "$2",
+                    fileSize: "14.5 MB",
+                    version: "v1.0",
+                    badgeText: "جديد وحصري 🔥",
+                    // اختياري: إذا أردت وضع رابط صورة غلاف خارجية ضعها هنا، وإلا سيظهر التصميم الاحترافي المدمج
+                    coverImage: "",
+                    // ضع هنا رابط صفحة الدفع الخاصة بالتعريب على Ko-fi أو Gumroad أو itch.io
+                    paymentUrl: "#",
+                    shortSummary: "التعريب العربي الكامل والاحترافي للأسطورة موست وانتد 2005؛ يشمل القوائم، القصة، رسائل القائمة السوداء (Blacklist)، وتعديلات السيارات بخط عربي أصيل وواضح.",
+                    features: [
+                        "تعريب القوائم الرئيسية والإعدادات بالكامل",
+                        "ترجمة رسائل البلاك ليست (Blacklist) والقصة بدقة",
+                        "خطوط عربية مخصصة بدون تقطيع أو أخطاء",
+                        "ملف خفيف جداً وتثبيت سهل خلال دقيقة واحدة"
+                    ],
+                    installSteps: [
+                        "حمّل ملف التعريب المضغوط (14.5 MB) فور إتمام عملية الشراء.",
+                        "فك الضغط عن الملف وانسخ مجلد LANGUAGES إلى مجلد اللعبة الرئيسي.",
+                        "وافق على استبدال الملفات وشغّل اللعبة واستمتع بالتعريب الكامل!"
+                    ]
+                }
+
+                /* =====================================================================
+                   قالب جاهز لإضافة لعبة ثانية مستقبلاً (فقط انسخ الكود أدناه وأزل علامات التعليق):
+                ,
+                {
+                    id: "game-id-here",
+                    title: "Game Name Here",
+                    subtitle: "STANDARD EDITION",
+                    year: "2006",
+                    platform: "PC",
+                    category: "أكشن / مغامرات",
+                    price: "$2",
+                    fileSize: "18.0 MB",
+                    version: "v1.0",
+                    badgeText: "جديد 🔥",
+                    coverImage: "",
+                    paymentUrl: "https://ko-fi.com/your-link",
+                    shortSummary: "وصف مختصر للتعريب ومميزاته.",
+                    features: [
+                        "تعريب القوائم والحوارات",
+                        "خط عربي واضح ومخصص"
+                    ],
+                    installSteps: [
+                        "انسخ ملفات التعريب إلى مجلد اللعبة."
+                    ]
+                }
+                ===================================================================== */
+            ]
+        };
+    </script>
+
+    <!-- ========================================================================= -->
+    <!--  1. شريط التنقل العلوي النظيف (Sticky Header)                              -->
+    <!-- ========================================================================= -->
+    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                
+                <!-- الهوية: ليكمان | Leakman + Zayed T. Majali -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-base sm:text-xl font-black text-white tracking-tight block leading-tight">
+                            ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span>
+                        </span>
+                        <span dir="ltr" class="text-[11px] text-amber-400 font-bold tracking-wide block text-right font-english">
+                            Zayed T. Majali
+                        </span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-zinc-300">
+                    <a href="#featured-hero" class="hover:text-amber-400 transition-colors">🔥 التعريبات الجديدة</a>
+                    <a href="#all-translations" class="hover:text-amber-400 transition-colors">📚 جميع التعريبات</a>
+                    <a href="#suggestions" class="hover:text-amber-400 transition-colors">💬 اقتراحات اللاعبين</a>
+                </nav>
+
+                <!-- أزرار الوصول السريع -->
+                <div class="flex items-center gap-2">
+                    <a href="#all-translations" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-bold text-zinc-200 transition-all whitespace-nowrap">
+                        📚 جميع التعريبات
+                    </a>
+                    <a href="#suggestions" class="md:hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-400 transition-all whitespace-nowrap">
+                        💬 اقتراحات
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================================= -->
+    <!--  2. واجهة الدخول الرئيسية: 🔥 التعريبات الجديدة (#featured-hero)           -->
+    <!-- ========================================================================= -->
+    <section id="featured-hero" class="relative spotlight-bg pt-8 pb-14 lg:pt-12 lg:pb-18 border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- شريط عنوان القسم -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                <div class="flex items-center gap-3">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black text-xs sm:text-sm flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        🔥 التعريبات الجديدة
+                    </span>
+                    <span class="text-xs sm:text-sm text-zinc-400 font-tajawal">أحدث إصدار متوفر الآن للتحميل المباشر</span>
+                </div>
+                <span class="text-xs text-zinc-400 font-semibold">
+                    إعداد وتعريب: <span dir="ltr" class="inline-block font-english text-amber-400 font-bold">Zayed T. Majali</span>
+                </span>
+            </div>
+
+            <!-- بطاقة التعريب الجديد (Need for Speed: Most Wanted 2005) -->
+            <div class="nfs-card-glow rounded-3xl p-5 sm:p-8 lg:p-9 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+                    
+                    <!-- غلاف اللعبة المصمم بـ HTML/CSS Flexbox النقي (بدون أي قص للنصوص) -->
+                    <div class="lg:col-span-5" id="hero-cover-container">
+                        <!-- يتم تعبئته تلقائياً من STORE_CONFIG لضمان التناسق التام -->
+                    </div>
+
+                    <!-- تفاصيل التعريب وأزرار الشراء -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold">
+                                متوفر الآن للتحميل
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-800/90 text-zinc-300 text-xs font-bold">
+                                الحجم: <span dir="ltr" class="inline-block font-english">14.5 MB</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-zinc-800/90 text-zinc-300 text-xs font-bold">
+                                الإصدار: <span dir="ltr" class="inline-block font-english">v1.0</span>
+                            </span>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-snug">
+                            تعريب <span dir="ltr" class="inline-block font-english text-amber-400">Need for Speed: Most Wanted (2005)</span>
+                        </h1>
+
+                        <p class="text-zinc-300 text-sm sm:text-base font-tajawal leading-relaxed">
+                            لأول مرة على الإنترنت تعريب احترافي متكامل للأسطورة <span dir="ltr" class="inline-block font-english text-amber-400 font-bold">Most Wanted (2005)</span>. يشمل تعريب القوائم الرئيسية، القصة، رسائل تحديات القائمة السوداء (<span dir="ltr" class="inline-block font-english">Blacklist</span>)، وورشة تعديل السيارات بخطوط عربية مخصصة وواضحة تماماً بدون أي أخطاء.
+                        </p>
+
+                        <!-- شبكة المميزات -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-zinc-200 bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-amber-400 font-black">✓</span>
+                                <span>تعريب القوائم والقصة بالكامل</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-zinc-200 bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-amber-400 font-black">✓</span>
+                                <span>ترجمة رسائل البلاك ليست بدقة</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-zinc-200 bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-amber-400 font-black">✓</span>
+                                <span>خطوط عربية مخصصة بدون تقطيع</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs sm:text-sm text-zinc-200 bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-amber-400 font-black">✓</span>
+                                <span>ملف خفيف وتثبيت خلال دقيقة</span>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الشراء والتفاصيل -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                            <button onclick="openGameModal('nfs-mw-2005')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-base shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <span>شراء التعريب الآن (<span dir="ltr" class="inline-block font-english">$2</span>)</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                            </button>
+
+                            <button onclick="openGameModal('nfs-mw-2005')" class="px-6 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <span>التفاصيل وطريقة التثبيت</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!--  3. قسم جميع التعريبات + شريط التحكم بحجم العرض (#all-translations)         -->
+    <!-- ========================================================================= -->
+    <section id="all-translations" class="py-16 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- رأس القسم مع أزرار حجم العرض -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-7 pb-6 border-b border-zinc-800/80">
+                <div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">📚 جميع التعريبات</h2>
+                        <span id="games-count-badge" class="text-xs px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 font-black">
+                            1 تعريب متوفر
+                        </span>
+                    </div>
+                    <p class="text-zinc-400 text-xs sm:text-sm mt-1.5 font-tajawal">
+                        تصفّح التعريبات المتوفرة حالياً على منصة <strong class="text-zinc-200">ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span></strong> واختر حجم العرض المناسب لك.
+                    </p>
+                </div>
+
+                <!-- أدوات البحث وحجم العرض -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- مربع البحث -->
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="search-input" oninput="renderCatalog()" placeholder="ابحث عن اسم اللعبة..." 
+                               class="w-full pl-4 pr-10 py-2 rounded-xl bg-carbon border border-zinc-800 text-white text-xs focus:outline-none focus:border-amber-500 transition-colors">
+                        <svg class="w-4 h-4 text-zinc-500 absolute right-3.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+
+                    <!-- أزرار التحكم بحجم العرض: صغير | متوسط | كبير -->
+                    <div class="flex items-center justify-between sm:justify-start gap-1 bg-carbon p-1.5 rounded-2xl border border-zinc-800">
+                        <span class="text-xs font-bold text-zinc-400 px-2">حجم العرض:</span>
+                        
+                        <button onclick="setCardSize('small')" id="size-btn-small" 
+                                class="px-3 py-1.5 rounded-xl text-xs font-black bg-amber-500 text-black transition-all cursor-pointer">
+                            صغير
+                        </button>
+
+                        <button onclick="setCardSize('medium')" id="size-btn-medium" 
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all cursor-pointer">
+                            متوسط
+                        </button>
+
+                        <button onclick="setCardSize('large')" id="size-btn-large" 
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all cursor-pointer">
+                            كبير
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة عرض البطاقات المتجاوبة -->
+            <div id="catalog-grid">
+                <!-- يتم توليد بطاقة اللعبة هنا بأبعاد متناسقة تمنع الانضغاط أو القص -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!--  4. قسم اقتراحات وتعديلات اللاعبين (#suggestions)                          -->
+    <!-- ========================================================================= -->
+    <section id="suggestions" class="py-16 bg-carbon border-t border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- نموذج إرسال الاقتراح -->
+                <div class="lg:col-span-6">
+                    <span class="text-amber-400 font-bold text-xs">شارك في تطوير التعريبات</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1 mb-2">💬 اقتراحات وتعديلات اللاعبين</h2>
+                    <p class="text-zinc-400 text-sm mb-6 font-tajawal leading-relaxed">
+                        هل لديك ملاحظة على ترجمة معينة داخل لعبة <span dir="ltr" class="inline-block font-english text-zinc-200 font-bold">Need for Speed: Most Wanted (2005)</span> أو تقترح لعبة جديدة ليقوم <span dir="ltr" class="inline-block font-english text-amber-400 font-bold">Zayed T. Majali</span> بتعريبها؟ اكتب رسالتك هنا.
+                    </p>
+
+                    <form id="feedback-form" onsubmit="submitPlayerFeedback(event)" class="bg-obsidian border border-zinc-800 rounded-3xl p-6 space-y-4 shadow-xl">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-300 mb-1.5">اسمك أو لقبك</label>
+                                <input type="text" id="fb-name" required placeholder="مثال: أحمد / Racer99" 
+                                       class="w-full px-3.5 py-2.5 rounded-xl bg-carbon border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-zinc-300 mb-1.5">الموضوع / اللعبة</label>
+                                <select id="fb-game" class="w-full px-3.5 py-2.5 rounded-xl bg-carbon border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500">
+                                    <option value="Need for Speed: Most Wanted (2005)">Need for Speed: Most Wanted (2005)</option>
+                                    <option value="اقتراح لعبة جديدة للتعريب">اقتراح لعبة جديدة للتعريب</option>
+                                    <option value="ملاحظة عامة للموقع">ملاحظة عامة للموقع</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">نوع الرسالة</label>
+                            <select id="fb-type" class="w-full px-3.5 py-2.5 rounded-xl bg-carbon border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500">
+                                <option value="تعديل نص / تحسين ترجمة">تعديل نص أو تحسين ترجمة</option>
+                                <option value="اقتراح لعبة جديدة">اقتراح لعبة جديدة للتعريب</option>
+                                <option value="استفسار عن التثبيت">استفسار أو مساعدة في التثبيت</option>
+                                <option value="تقييم ورأي بعد التجربة">تقييم ورأي بعد تجربة التعريب</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-zinc-300 mb-1.5">تفاصيل الاقتراح أو الملاحظة</label>
+                            <textarea id="fb-message" rows="3" required placeholder="اكتب اقتراحك أو اسم اللعبة التي تتمنى تعريبها هنا..." 
+                                      class="w-full px-3.5 py-2.5 rounded-xl bg-carbon border border-zinc-700 text-white text-sm focus:outline-none focus:border-amber-500"></textarea>
+                        </div>
+
+                        <button type="submit" id="fb-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+                            إرسال الاقتراح إلى ليكمان | Leakman
+                        </button>
+
+                        <div id="fb-toast" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold text-center">
+                            ✓ تم تسجيل اقتراحك بنجاح! شكراً لمساهمتك في تطوير التعريب.
+                        </div>
+                    </form>
+                </div>
+
+                <!-- قائمة أحدث مشاركات اللاعبين -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-black text-white">أحدث آراء واقتراحات اللاعبين</h3>
+                        <span class="text-xs px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">مباشر</span>
+                    </div>
+
+                    <div id="feedback-feed" class="space-y-3.5">
+                        <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="font-bold text-white text-sm">كريم العتيبي</span>
+                                <span dir="ltr" class="text-[11px] px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 font-bold font-english">
+                                    Need for Speed: Most Wanted (2005)
+                                </span>
+                            </div>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-tajawal leading-relaxed">
+                                "التعريب نظيف جداً والخط العربي واضح أثناء القيادة السريعة ومطاردات الشرطة. يعطيك العافية يا زايد على هذا المجهود!"
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span dir="ltr" class="font-bold text-white text-sm font-english">Sami_Jo</span>
+                                <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 font-bold">
+                                    اقتراح لعبة جديدة
+                                </span>
+                            </div>
+                            <p class="text-zinc-400 text-xs sm:text-sm font-tajawal leading-relaxed">
+                                "بداية أسطورية بتعريب موست وانتد 2005! نتمنى بالمستقبل نشوف تعريب لأجزاء ثانية كلاسيكية بنفس الجودة."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!--  5. التذييل (Footer)                                                      -->
+    <!-- ========================================================================= -->
+    <footer class="bg-obsidian border-t border-zinc-800/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <span class="text-base font-black text-white">
+                    ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span>
+                </span>
+                <span class="text-xs text-amber-400 font-bold mr-2">
+                    بإدارة: <span dir="ltr" class="inline-block font-english">Zayed T. Majali</span>
+                </span>
+                <p class="text-zinc-500 text-xs mt-1 font-tajawal">
+                    نوفر ملفات التعريب والترجمة فقط ولا نوفر نسخاً مقرصنة من الألعاب.
+                </p>
+            </div>
+            <div class="text-xs text-zinc-500">
+                © 2026 ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span> — جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!--  6. نافذة تفاصيل التعريب والشراء (Interactive Modal)                       -->
+    <!-- ========================================================================= -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-carbon border border-zinc-700 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative shadow-2xl max-h-[90vh] overflow-y-auto">
+            <button onclick="closeGameModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center text-sm font-bold cursor-pointer">
+                ✕
+            </button>
+
+            <div class="flex items-center gap-2 mb-3">
+                <span id="modal-badge" class="px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black">متوفر للتحميل</span>
+                <span id="modal-year" class="text-xs text-zinc-400 font-bold">2005</span>
+            </div>
+
+            <h3 id="modal-title" dir="ltr" class="text-xl sm:text-2xl font-black text-white font-english text-right">Need for Speed: Most Wanted</h3>
+            <p id="modal-summary" class="text-zinc-300 text-xs sm:text-sm mt-2.5 font-tajawal leading-relaxed"></p>
+
+            <!-- معلومات الحزمة -->
+            <div class="grid grid-cols-3 gap-2.5 my-5 p-3.5 rounded-2xl bg-obsidian border border-zinc-800 text-center">
+                <div>
+                    <span class="text-[11px] text-zinc-500 block">السعر</span>
+                    <span id="modal-price" dir="ltr" class="text-lg font-black text-amber-400 font-english">$2</span>
+                </div>
+                <div class="border-x border-zinc-800">
+                    <span class="text-[11px] text-zinc-500 block">الحجم</span>
+                    <span id="modal-size" dir="ltr" class="text-sm font-bold text-white font-english">14.5 MB</span>
+                </div>
+                <div>
+                    <span class="text-[11px] text-zinc-500 block">الإصدار</span>
+                    <span id="modal-version" dir="ltr" class="text-sm font-bold text-white font-english">v1.0</span>
+                </div>
+            </div>
+
+            <!-- مميزات التعريب -->
+            <div class="mb-4">
+                <h4 class="text-xs font-black text-zinc-300 mb-2">مميزات حزمة التعريب:</h4>
+                <ul id="modal-features" class="space-y-1.5 text-xs text-zinc-300 font-tajawal"></ul>
+            </div>
+
+            <!-- خطوات التثبيت -->
+            <div class="mb-5">
+                <h4 class="text-xs font-black text-zinc-300 mb-2">طريقة التثبيت السريعة:</h4>
+                <ol id="modal-steps" class="list-decimal list-inside space-y-1.5 text-xs text-zinc-400 font-tajawal bg-obsidian/70 p-3.5 rounded-xl border border-zinc-800/80"></ol>
+            </div>
+
+            <!-- تنبيه في حال لم يتم وضع رابط الدفع بعد -->
+            <div id="modal-setup-notice" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-tajawal leading-relaxed">
+                <strong>ملاحظة لصاحب الموقع:</strong> لتفعيل الدفع الفعلي، ضع رابط صفحة المنتج من <strong>Ko-fi</strong> أو <strong>Gumroad</strong> داخل متغير <code dir="ltr" class="font-english bg-black/40 px-1.5 py-0.5 rounded">paymentUrl</code> في أعلى الكود.
+            </div>
+
+            <!-- زر الشراء المباشر -->
+            <a id="modal-action-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <span>المتابعة للشراء والتحميل ($2)</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!--  7. المنطق البرمجي لبناء الأغلفة المتجاوبة وتبديل أحجام العرض               -->
+    <!-- ========================================================================= -->
+    <script>
+        let currentCardSize = 'small'; // الافتراضي: صغير (بطاقات أنيقة ومتناسقة بدون قص)
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHeroCover();
+            setCardSize('small');
+        });
+
+        /**
+         * بناء غلاف اللعبة باستخدام HTML/CSS Flexbox النقي (يمنع تماماً أي قص للنصوص مهما كان حجم الشاشة)
+         * @param {Object} game - بيانات اللعبة من STORE_CONFIG
+         * @param {String} mode - 'hero' | 'compact' | 'medium' | 'large'
+         */
+        function buildResponsiveCoverHtml(game, mode = 'hero') {
+            // إذا وفّر المستخدم رابط صورة خارجية coverImage يتم عرضها مع شارات نظيفة
+            if (game.coverImage && game.coverImage.trim() !== "") {
+                return `
+                    <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950 aspect-video shadow-xl">
+                        <img src="${game.coverImage}" alt="${game.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">
+                        <div class="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
+                            <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black text-[11px] font-english shadow">
+                                ${game.subtitle} • ${game.year}
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-black/85 border border-amber-500/40 text-amber-400 font-black text-xs shadow">
+                                <span dir="ltr" class="inline-block font-english">${game.price}</span> فقط
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const isCompact = mode === 'compact';
+            const titleSizeClass = isCompact 
+                ? 'text-lg sm:text-xl' 
+                : (mode === 'medium' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl');
+            const paddingClass = isCompact ? 'p-3.5' : 'p-5 sm:p-6';
+
+            return `
+                <div class="relative rounded-2xl overflow-hidden border border-zinc-800/90 racing-cover-bg ${paddingClass} flex flex-col justify-between shadow-xl select-none ${isCompact ? 'min-h-[210px]' : 'min-h-[250px] sm:min-h-[270px]'}">
+                    <!-- خلفية خطوط سباقات مائلة لا تعيق التفاعل -->
+                    <div class="absolute inset-0 racing-stripes pointer-events-none"></div>
+
+                    <!-- الصف العلوي: شارة الإصدار على جهة وشارة السعر على الجهة الأخرى (بدون أي تداخل) -->
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span dir="ltr" class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black text-[10px] sm:text-xs font-english tracking-wider uppercase shadow">
+                            ${game.subtitle} • ${game.year}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-sm border border-amber-500/40 text-amber-400 font-black text-xs sm:text-sm shadow">
+                            <span dir="ltr" class="inline-block font-english">${game.price}</span> فقط
+                        </span>
+                    </div>
+
+                    <!-- الوسط: عنوان اللعبة معزول بـ dir="ltr" ليظهر كاملاً بوضوح تام -->
+                    <div dir="ltr" class="relative z-10 text-center my-4 px-1">
+                        <span class="block text-[10px] sm:text-xs font-extrabold tracking-[0.2em] text-amber-400/90 uppercase font-english mb-1">
+                            ARABIC LOCALIZATION
+                        </span>
+                        <div class="${titleSizeClass} font-black text-white uppercase tracking-tight leading-none font-racing">
+                            NEED FOR SPEED
+                        </div>
+                        <div class="${titleSizeClass} font-black text-amber-400 uppercase tracking-tight leading-tight font-racing mt-0.5">
+                            MOST WANTED
+                        </div>
+                        <span class="inline-block mt-1.5 text-[11px] font-bold text-zinc-300 font-english">
+                            ${game.platform} • ${game.subtitle} (${game.year})
+                        </span>
+                    </div>
+
+                    <!-- الشريط السفلي: اسم المتجر ورقم الإصدار -->
+                    <div class="relative z-10 bg-black/75 backdrop-blur-sm border border-zinc-800 rounded-xl px-3 py-2 text-center">
+                        <span class="text-[11px] sm:text-xs font-extrabold text-amber-400">
+                            ليكمان | <span dir="ltr" class="inline-block font-english">Leakman</span> — الإصدار <span dir="ltr" class="inline-block font-english">${game.version} (${game.fileSize})</span>
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // رسم الغلاف في القسم الرئيسي الأول
+        function renderHeroCover() {
+            const heroGame = STORE_CONFIG.GAMES[0];
+            if (!heroGame) return;
+            document.getElementById('hero-cover-container').innerHTML = buildResponsiveCoverHtml(heroGame, 'hero');
+        }
+
+        // تبديل حجم عرض البطاقات (صغير / متوسط / كبير) بأبعاد متناسقة تمنع الانضغاط
+        function setCardSize(size) {
+            currentCardSize = size;
+            const grid = document.getElementById('catalog-grid');
+
+            ['small', 'medium', 'large'].forEach(s => {
+                const btn = document.getElementById(`size-btn-${s}`);
+                if (s === size) {
+                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-black bg-amber-500 text-black transition-all cursor-pointer shadow-md shadow-amber-500/20";
+                } else {
+                    btn.className = "px-3 py-1.5 rounded-xl text-xs font-bold text-zinc-300 hover:text-white hover:bg-zinc-800 transition-all cursor-pointer";
+                }
+            });
+
+            if (size === 'small') {
+                // صغير: بطاقات بعرض مريح لا يقل عن 280px حتى لا ينقص النص أبداً
+                grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-300";
+            } else if (size === 'medium') {
+                // متوسط: عمودان متوازنان
+                grid.className = "grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300";
+            } else {
+                // كبير: بطاقة أفقية عريضة كاملة التفاصيل
+                grid.className = "grid grid-cols-1 gap-7 transition-all duration-300";
+            }
+
+            renderCatalog();
+        }
+
+        // رسم بطاقات الألعاب في قسم "جميع التعريبات"
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = STORE_CONFIG.GAMES.filter(game => 
+                game.title.toLowerCase().includes(query) || 
+                game.year.includes(query) ||
+                game.category.toLowerCase().includes(query)
+            );
+
+            document.getElementById('games-count-badge').textContent = `${filtered.length} تعريب متوفر`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-carbon rounded-2xl border border-zinc-800">
+                        <p class="text-zinc-400 text-sm">لا توجد نتائج مطابقة لبحثك. جرّب البحث عن <span dir="ltr" class="font-english text-amber-400">Most Wanted</span>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(game => {
+                // 1. العرض الصغير (Compact)
+                if (currentCardSize === 'small') {
+                    return `
+                        <div class="bg-carbon hover:bg-surface border border-amber-500/40 rounded-3xl p-4 flex flex-col justify-between gap-4 transition-all shadow-lg">
+                            ${buildResponsiveCoverHtml(game, 'compact')}
+                            
+                            <div class="space-y-1.5 px-1">
+                                <div class="flex items-center justify-between text-xs text-zinc-400">
+                                    <span>${game.category}</span>
+                                    <span dir="ltr" class="font-english font-bold text-zinc-300">${game.fileSize}</span>
+                                </div>
+                                <h3 dir="ltr" class="text-base font-black text-white font-english text-right">
+                                    ${game.title} (${game.year})
+                                </h3>
+                            </div>
+
+                            <div class="flex items-center gap-2 pt-1">
+                                <button onclick="openGameModal('${game.id}')" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs transition-colors cursor-pointer">
+                                    شراء (<span dir="ltr" class="inline-block font-english">${game.price}</span>)
+                                </button>
+                                <button onclick="openGameModal('${game.id}')" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs transition-colors cursor-pointer">
+                                    التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 2. العرض المتوسط (Medium)
+                if (currentCardSize === 'medium') {
+                    return `
+                        <div class="bg-carbon hover:bg-surface border border-amber-500/40 rounded-3xl p-5 flex flex-col justify-between gap-5 transition-all shadow-xl">
+                            ${buildResponsiveCoverHtml(game, 'medium')}
+                            
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between text-xs text-zinc-400">
+                                    <span class="text-amber-400 font-bold">${game.category}</span>
+                                    <span dir="ltr" class="font-english">الحجم: ${game.fileSize} • ${game.version}</span>
+                                </div>
+                                <h3 dir="ltr" class="text-xl font-black text-white font-english text-right">
+                                    ${game.title} (${game.year})
+                                </h3>
+                                <p class="text-zinc-300 text-xs sm:text-sm font-tajawal leading-relaxed">
+                                    ${game.shortSummary}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center gap-3 pt-1">
+                                <button onclick="openGameModal('${game.id}')" class="flex-1 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-sm transition-all cursor-pointer">
+                                    شراء التعريب (<span dir="ltr" class="inline-block font-english">${game.price}</span>)
+                                </button>
+                                <button onclick="openGameModal('${game.id}')" class="px-5 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition-colors cursor-pointer">
+                                    التفاصيل
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 3. العرض الكبير (Large - بطاقة أفقية عريضة)
+                return `
+                    <div class="bg-carbon hover:bg-surface border border-amber-500/50 rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-2xl">
+                        <div class="lg:col-span-5">
+                            ${buildResponsiveCoverHtml(game, 'large')}
+                        </div>
+                        <div class="lg:col-span-7 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-black">${game.badgeText}</span>
+                                <span class="text-xs text-zinc-400">الحجم: <strong dir="ltr" class="text-white font-english">${game.fileSize}</strong> | الإصدار: <strong dir="ltr" class="text-white font-english">${game.version}</strong></span>
+                            </div>
+                            <h3 dir="ltr" class="text-2xl sm:text-3xl font-black text-white font-english text-right">
+                                ${game.title} (${game.year})
+                            </h3>
+                            <p class="text-zinc-300 text-sm font-tajawal leading-relaxed">
+                                ${game.shortSummary}
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${game.features.map(f => `
+                                    <div class="px-3 py-2 rounded-xl bg-obsidian border border-zinc-800 text-xs text-zinc-300">
+                                        <span class="text-amber-400 font-bold ml-1">✓</span> ${f}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="pt-2">
+                                <button onclick="openGameModal('${game.id}')" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black font-black text-sm shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+                                    شراء وتحميل التعريب الآن (<span dir="ltr" class="inline-block font-english">${game.price}</span>)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // فتح نافذة التفاصيل والشراء
+        function openGameModal(gameId) {
+            const game = STORE_CONFIG.GAMES.find(g => g.id === gameId);
+            if (!game) return;
+
+            document.getElementById('modal-badge').textContent = game.badgeText;
+            document.getElementById('modal-year').textContent = `إصدار ${game.year} • ${game.platform}`;
+            document.getElementById('modal-title').textContent = `${game.title} (${game.year})`;
+            document.getElementById('modal-summary').textContent = game.shortSummary;
+            document.getElementById('modal-price').textContent = game.price;
+            document.getElementById('modal-size').textContent = game.fileSize;
+            document.getElementById('modal-version').textContent = game.version;
+
+            document.getElementById('modal-features').innerHTML = game.features
+                .map(f => `<li><span class="text-amber-400 font-bold ml-1.5">✓</span>${f}</li>`)
+                .join('');
+
+            document.getElementById('modal-steps').innerHTML = game.installSteps
+                .map(step => `<li>${step}</li>`)
+                .join('');
+
+            const actionBtn = document.getElementById('modal-action-btn');
+            const notice = document.getElementById('modal-setup-notice');
+
+            if (!game.paymentUrl || game.paymentUrl === "#") {
+                notice.classList.remove('hidden');
+                actionBtn.href = "#";
+                actionBtn.removeAttribute('target');
+                actionBtn.onclick = (e) => {
+                    e.preventDefault();
+                    notice.classList.add('ring-2', 'ring-amber-400');
+                };
+            } else {
+                notice.classList.add('hidden');
+                actionBtn.href = game.paymentUrl;
+                actionBtn.target = "_blank";
+                actionBtn.onclick = null;
+            }
+
+            actionBtn.innerHTML = `<span>المتابعة للشراء والتحميل (<span dir="ltr" class="inline-block font-english">${game.price}</span>)</span>`;
+
+            const modal = document.getElementById('game-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById('game-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('game-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'game-modal') closeGameModal();
+        });
+
+        // إرسال اقتراحات اللاعبين
+        async function submitPlayerFeedback(e) {
+            e.preventDefault();
+            const name = document.getElementById('fb-name').value.trim();
+            const game = document.getElementById('fb-game').value;
+            const type = document.getElementById('fb-type').value;
+            const message = document.getElementById('fb-message').value.trim();
+            const btn = document.getElementById('fb-submit-btn');
+            const toast = document.getElementById('fb-toast');
+
+            if (!name || !message) return;
+
+            btn.disabled = true;
+            btn.textContent = "جاري الإرسال...";
+
+            if (STORE_CONFIG.formspreeEndpoint) {
+                try {
+                    await fetch(STORE_CONFIG.formspreeEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, game, type, message })
+                    });
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+
+            const feed = document.getElementById('feedback-feed');
+            const item = document.createElement('div');
+            item.className = "p-4 rounded-2xl bg-obsidian border border-amber-500/40 space-y-1.5";
+            item.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-bold text-white text-sm">${escapeHtml(name)} <span class="text-[10px] text-emerald-400">(الآن)</span></span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 font-bold">${escapeHtml(game)}</span>
+                </div>
+                <p class="text-zinc-300 text-xs sm:text-sm font-tajawal leading-relaxed">"${escapeHtml(message)}"</p>
+            `;
+            feed.prepend(item);
+
+            document.getElementById('fb-name').value = '';
+            document.getElementById('fb-message').value = '';
+            btn.disabled = false;
+            btn.textContent = "إرسال الاقتراح إلى ليكمان | Leakman";
+            toast.classList.remove('hidden');
+
+            setTimeout(() => toast.classList.add('hidden'), 4500);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
